@@ -88,6 +88,31 @@ li{padding:20px 0;border-bottom:1px solid var(--trait);display:grid;
 .rep{border:1px solid var(--trait);padding:3px 6px;border-radius:2px}
 .dt{color:var(--ocre);border-bottom:1px dashed var(--ocre);padding-bottom:1px}
 mark{background:#fdf0c4;color:inherit;padding:0 1px;border-radius:2px}
+.det{grid-column:1/-1;margin-top:10px}
+.det>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  font:500 12px var(--m);color:var(--sourd);border:1px solid var(--trait);background:var(--surf);
+  border-radius:3px;padding:5px 9px}
+.det>summary::-webkit-details-marker{display:none}
+.det>summary:hover{border-color:var(--sourd);color:var(--encre)}
+.det[open]>summary{background:var(--encre);color:var(--papier);border-color:var(--encre)}
+.pan{margin-top:12px;padding:14px 16px;background:var(--surf);border:1px solid var(--trait);
+  border-radius:3px;font-size:13.5px}
+.pan h4{font:600 11px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--sourd);
+  margin:0 0 7px}
+.pan section+section{margin-top:16px;padding-top:14px;border-top:1px solid var(--trait)}
+.pan ul{margin:0;padding:0;list-style:none}
+.pan li{display:block;padding:0;border:0;margin:0 0 8px}
+.pan a{color:var(--t25);text-decoration:none;border-bottom:1px solid rgba(61,127,140,.3)}
+.pan .dat{font:500 11px var(--m);color:var(--sourd);display:block;margin-bottom:2px}
+.pan .mrt{color:var(--sourd);text-decoration:line-through}
+.tag{display:inline-block;font:500 11px var(--m);border:1px solid var(--trait);border-radius:2px;
+  padding:2px 6px;margin:0 5px 5px 0;color:var(--sourd)}
+.conv{font:500 12px var(--b);border:1px solid var(--encre);background:var(--encre);color:var(--papier);
+  border-radius:3px;padding:6px 10px;cursor:pointer;margin-top:4px}
+.bandeau{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;
+  background:#eef3f2;border:1px solid var(--t26);border-radius:3px;margin-bottom:14px;font-size:13.5px}
+.bandeau button{font:500 12px var(--b);border:1px solid var(--t26);background:transparent;
+  color:var(--t26);border-radius:3px;padding:5px 9px;cursor:pointer}
 .vide{padding:56px 0;text-align:center;color:var(--sourd)}
 .vide b{display:block;font:600 19px/1.3 var(--d);color:var(--encre);margin-bottom:6px}
 #plus{width:100%;padding:14px;margin:22px 0 40px;font:500 14px var(--b);background:var(--surf);
@@ -137,7 +162,7 @@ footer{border-top:1px solid var(--trait);padding:22px 0 50px;font-size:12.5px;co
   </div>
 </header>
 
-<main><ol id="res"></ol>
+<main><div id="bandeau"></div><ol id="res"></ol>
 <button id="plus" hidden>Afficher 50 fiches de plus</button></main>
 
 <footer>
@@ -158,25 +183,15 @@ question_reglementaire:"Question réglementaire",annonce:"Annonce",debat:"Débat
 methode:"Méthode",ressource_pedagogique:"Ressource pédagogique"};
 const COUL={"2023":"var(--t23)","2024":"var(--t24)","2025":"var(--t25)","2026":"var(--t26)"};
 
-let IDX=[],RES=null,MOIS=[],vue=[],n=50;
+let IDX=[],RES=null,DET=null,MOIS=[],vue=[],n=50;
 const $=s=>document.querySelector(s);
 const na=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-const etat={q:"",th:new Set(),ty:new Set(),tout:false,tri:"p"};
+const etat={q:"",th:new Set(),ty:new Set(),tout:false,tri:"p",uid:null};
 
 async function init(){
-  try{
-    const r=await fetch("index.json");
-    if(!r.ok) throw new Error("HTTP "+r.status);
-    IDX=await r.json();
-  }catch(err){
-    document.querySelector("#compte").textContent="Données indisponibles.";
-    document.querySelector("#res").innerHTML=
-      '<li class="vide"><b>L\'index n\'a pas pu être chargé</b>'+err.message+
-      '. Recharge la page dans un instant.</li>';
-    return;
-  }
+  IDX=await (await fetch("index.json")).json();
   IDX.forEach(e=>e._q=na(e.t+" "+(e.o||[]).join(" ")+" "+(e.k?e.k.l:"")));
   MOIS=[...new Set(IDX.map(e=>e.a).filter(Boolean))].sort();
   facettes(); rendre();
@@ -206,6 +221,7 @@ function facettes(){
 function filtrer(){
   const mots=na(etat.q).split(/\s+/).filter(w=>w.length>1);
   return IDX.filter(e=>{
+    if(etat.uid) return String(e.i).split("_")[0]===etat.uid;
     if(!etat.tout && (e.c<1 || (e.k&&e.k.s<0))) return false;
     if(etat.th.size && !etat.th.has(e.h)) return false;
     if(etat.ty.size && !etat.ty.has(e.y)) return false;
@@ -255,6 +271,8 @@ function rendre(){
   vue=trier(filtrer());
   const mots=na(etat.q).split(/\s+/).filter(w=>w.length>1);
   sediment(vue);
+  $("#bandeau").innerHTML=etat.uid
+    ? `<span>Fiches issues d'une même conversation.</span><button>Revenir à la recherche</button>` : "";
   $("#compte").innerHTML=`<b>${vue.length.toLocaleString("fr")}</b> fiche${vue.length>1?"s":""}`
     +(etat.q?` pour « ${esc(etat.q)} »`:"")+` sur ${IDX.length.toLocaleString("fr")}`;
   if(!vue.length){
@@ -269,6 +287,7 @@ function rendre(){
       <p class="tt">${surligne(e.t,mots)}</p>
       ${r?`<p class="rs">${surligne(r,mots)}</p>`:""}
       ${e.k?`<p class="ln${e.k.s<0?" mort":""}"><a href="${esc(e.k.u)}" target="_blank" rel="noopener">${esc(e.k.l||e.k.d)}</a><span class="dom">${esc(e.k.d)}${e.k.s<0?" · lien mort":""}</span></p>`:""}
+      <details class="det" data-k="${IDX.indexOf(e)}"><summary>Détails${e.s?" · "+e.s+" version"+(e.s>1?"s":"")+" antérieure"+(e.s>1?"s":""):""}</summary><div class="pan">Chargement…</div></details>
       <div class="meta">
         <span class="an" style="background:${COUL[an]||"var(--sourd)"}">${e.a||""}</span>
         ${e.n>1?`<span class="rep">${e.n}&times; repris</span>`:""}
@@ -277,6 +296,51 @@ function rendre(){
   }).join("");
   $("#plus").hidden=vue.length<=n;
 }
+
+async function details(){
+  if(DET) return DET;
+  DET=await (await fetch("details.json")).json();
+  return DET;
+}
+function lig(l){
+  const m=l.s<0;
+  return `<li><a href="${esc(l.u)}" target="_blank" rel="noopener" class="${m?'mrt':''}">${esc(l.l||l.d)}</a>`
+    +`<span class="dom"> ${esc(l.d)}${m?" · lien mort":""}</span></li>`;
+}
+async function ouvrir(d){
+  const k=+d.dataset.k, pan=d.querySelector(".pan");
+  const D=(await details())[k], e=IDX[k];
+  let h="";
+  h+=`<section><h4>Repères</h4>`
+   +`<span class="tag">${D.d||"?"}${D.z&&D.z!==D.d?" → "+D.z:""}</span>`
+   +`<span class="tag">${LIB[e.h]||e.h}</span>`
+   +`<span class="tag">${TYP[e.y]||e.y}</span>`
+   +(e.n>1?`<span class="tag">${e.n} occurrences</span>`:"")
+   +(D.b||[]).map(b=>`<span class="tag">${LIB[b]||b}</span>`).join("")
+   +(D.o||[]).map(o=>`<span class="tag">${esc(o)}</span>`).join("")+`</section>`;
+  if((D.l||[]).length>1)
+    h+=`<section><h4>Tous les liens (${D.l.length})</h4><ul>${D.l.map(lig).join("")}</ul></section>`;
+  if((D.h||[]).length)
+    h+=`<section><h4>Versions antérieures</h4><ul>${D.h.map(x=>
+      `<li><span class="dat">${x.d||""}</span><b>${esc(x.t||"")}</b><br>${esc(x.r||"")}</li>`).join("")}</ul></section>`;
+  if((D.v||[]).length)
+    h+=`<section><h4>Même conversation (${D.v.length} autre${D.v.length>1?"s":""} fiche${D.v.length>1?"s":""})</h4><ul>`
+      +D.v.slice(0,8).map(j=>`<li><span class="dat">${IDX[j].a||""}</span>${esc(IDX[j].t)}</li>`).join("")
+      +`</ul><button class="conv" data-u="${String(e.i).split("_")[0]}">Voir toute la conversation</button></section>`;
+  pan.innerHTML=h;
+}
+$("#res").addEventListener("toggle",ev=>{
+  const d=ev.target;
+  if(d.classList&&d.classList.contains("det")&&d.open&&d.querySelector(".pan").textContent==="Chargement…")
+    ouvrir(d).catch(()=>{d.querySelector(".pan").textContent="Détails indisponibles."});
+},true);
+$("#res").addEventListener("click",ev=>{
+  const b=ev.target.closest(".conv"); if(!b)return;
+  etat.uid=b.dataset.u; n=50; rendre(); window.scrollTo({top:0,behavior:"smooth"});
+});
+$("#bandeau").addEventListener("click",ev=>{
+  if(ev.target.tagName==="BUTTON"){etat.uid=null;n=50;rendre()}
+});
 
 let t;
 $("#q").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{etat.q=e.target.value;n=50;rendre()},110)});
