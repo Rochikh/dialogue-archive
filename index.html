@@ -166,7 +166,17 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const etat={q:"",th:new Set(),ty:new Set(),tout:false,tri:"p"};
 
 async function init(){
-  IDX=await (await fetch("index.json")).json();
+  try{
+    const r=await fetch("index.json");
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    IDX=await r.json();
+  }catch(err){
+    document.querySelector("#compte").textContent="Données indisponibles.";
+    document.querySelector("#res").innerHTML=
+      '<li class="vide"><b>L\'index n\'a pas pu être chargé</b>'+err.message+
+      '. Recharge la page dans un instant.</li>';
+    return;
+  }
   IDX.forEach(e=>e._q=na(e.t+" "+(e.o||[]).join(" ")+" "+(e.k?e.k.l:"")));
   MOIS=[...new Set(IDX.map(e=>e.a).filter(Boolean))].sort();
   facettes(); rendre();
