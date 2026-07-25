@@ -109,8 +109,11 @@ mark{background:#fdf0c4;color:inherit;padding:0 1px;border-radius:2px}
   padding:2px 6px;margin:0 5px 5px 0;color:var(--sourd)}
 .conv{font:500 12px var(--b);border:1px solid var(--encre);background:var(--encre);color:var(--papier);
   border-radius:3px;padding:6px 10px;cursor:pointer;margin-top:4px}
-.bandeau{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;
-  background:#eef3f2;border:1px solid var(--t26);border-radius:3px;margin-bottom:14px;font-size:13.5px}
+.bandeau{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;
+  background:#e7f1ee;border:1px solid var(--t26);border-left:4px solid var(--t26);border-radius:3px;
+  margin-bottom:16px;font-size:13.5px;position:sticky;top:0;z-index:5}
+.bandeau b{color:var(--t26)}
+.bandeau:empty{display:none}
 .bandeau button{font:500 12px var(--b);border:1px solid var(--t26);background:transparent;
   color:var(--t26);border-radius:3px;padding:5px 9px;cursor:pointer}
 .vide{padding:56px 0;text-align:center;color:var(--sourd)}
@@ -272,7 +275,8 @@ function rendre(){
   const mots=na(etat.q).split(/\s+/).filter(w=>w.length>1);
   sediment(vue);
   $("#bandeau").innerHTML=etat.uid
-    ? `<span>Fiches issues d'une même conversation.</span><button>Revenir à la recherche</button>` : "";
+    ? `<span><b>Conversation du ${vue[0]?vue[0].a:""}</b> — ${vue.length} fiche${vue.length>1?"s":""} issue${vue.length>1?"s":""} du même échange.</span>`
+      +`<button>Revenir à la recherche</button>` : "";
   $("#compte").innerHTML=`<b>${vue.length.toLocaleString("fr")}</b> fiche${vue.length>1?"s":""}`
     +(etat.q?` pour « ${esc(etat.q)} »`:"")+` sur ${IDX.length.toLocaleString("fr")}`;
   if(!vue.length){
@@ -336,10 +340,15 @@ $("#res").addEventListener("toggle",ev=>{
 },true);
 $("#res").addEventListener("click",ev=>{
   const b=ev.target.closest(".conv"); if(!b)return;
-  etat.uid=b.dataset.u; n=50; rendre(); window.scrollTo({top:0,behavior:"smooth"});
+  etat.qAvant=etat.q; etat.q=""; $("#q").value="";
+  etat.uid=b.dataset.u; n=50; rendre();
+  $("#bandeau").scrollIntoView({block:"start",behavior:"smooth"});
 });
 $("#bandeau").addEventListener("click",ev=>{
-  if(ev.target.tagName==="BUTTON"){etat.uid=null;n=50;rendre()}
+  if(ev.target.tagName==="BUTTON"){
+    etat.uid=null; etat.q=etat.qAvant||""; $("#q").value=etat.q;
+    n=50; rendre(); $("#q").scrollIntoView({block:"center",behavior:"smooth"});
+  }
 });
 
 let t;
