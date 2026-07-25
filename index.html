@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Archive Ai-Dialogue</title>
+<meta name="description" content="Recherche dans l'archive de la communauté Ai-Dialogue : IA, éducation et formation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#17212b; --papier:#faf9f6; --trait:#e4dfd6; --sourd:#6c7480;
+  --t23:#9aa6b4; --t24:#6f8fa8; --t25:#3d7f8c; --t26:#1f7059;
+  --ocre:#8f6a1e; --surf:#ffffff;
+  --d:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+  --b:'Inter Tight',ui-sans-serif,system-ui,sans-serif;
+  --m:ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 16px/1.55 var(--b);
+  font-feature-settings:"tnum" 0;}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ---- en-tete ---- */
+header{padding:36px 0 0}
+.eyebrow{font:600 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--sourd)}
+h1{font:800 clamp(30px,6vw,50px)/1.02 var(--d);margin:12px 0 6px;letter-spacing:-.025em}
+.sub{color:var(--sourd);max-width:56ch;margin:0 0 24px;font-size:15px}
+
+/* ---- recherche ---- */
+.champ{position:relative;margin-bottom:14px}
+#q{width:100%;padding:17px 46px 17px 18px;font:500 19px/1.2 var(--b);color:var(--encre);
+  background:var(--surf);border:1.5px solid var(--encre);border-radius:3px;outline:none;
+  transition:box-shadow .15s}
+#q:focus{box-shadow:0 0 0 3px rgba(23,33,43,.13)}
+#q::placeholder{color:#a6adb6}
+.raccourci{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:500 11px/1 var(--m);
+  color:var(--sourd);border:1px solid var(--trait);border-radius:3px;padding:4px 6px;background:var(--papier)}
+#q:focus~.raccourci{opacity:0}
+
+/* ---- sediment ---- */
+.sediment{display:flex;align-items:flex-end;gap:2px;height:44px;margin:0 0 6px;
+  border-bottom:1px solid var(--trait);padding-bottom:0}
+.sediment i{flex:1;min-width:2px;background:var(--t25);opacity:.85;border-radius:1px 1px 0 0;
+  transition:height .28s cubic-bezier(.2,.7,.3,1);position:relative}
+.sediment i:hover{opacity:1}
+.sedleg{display:flex;justify-content:space-between;font:500 10px/1 var(--m);color:var(--sourd);
+  letter-spacing:.06em;margin-bottom:22px}
+
+/* ---- facettes ---- */
+.facettes{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px;
+  scrollbar-width:none}
+.facettes::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:500 13px/1 var(--b);padding:8px 12px;border:1px solid var(--trait);
+  border-radius:999px;background:var(--surf);color:var(--encre);cursor:pointer;white-space:nowrap;
+  transition:background .12s,border-color .12s}
+.chip:hover{border-color:var(--sourd)}
+.chip[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:var(--papier)}
+.chip span{color:var(--sourd);font-family:var(--m);font-size:11px;margin-left:5px}
+.chip[aria-pressed="true"] span{color:#9aa4ae}
+
+.barre{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;
+  padding:12px 0 18px;border-bottom:1px solid var(--trait);margin-bottom:8px}
+.compte{font:500 13px/1 var(--m);color:var(--sourd)}
+.compte b{color:var(--encre);font-weight:600}
+.opts{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--sourd)}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+select{font:500 13px var(--b);border:1px solid var(--trait);background:var(--surf);
+  border-radius:3px;padding:5px 7px;color:var(--encre)}
+
+/* ---- resultats ---- */
+ol{list-style:none;margin:0;padding:0}
+li{padding:20px 0;border-bottom:1px solid var(--trait);display:grid;
+  grid-template-columns:1fr auto;gap:4px 18px}
+.tt{font:600 17px/1.28 var(--d);letter-spacing:-.01em;margin:0}
+.rs{grid-column:1;color:#3d4753;font-size:14.5px;margin:5px 0 0;max-width:70ch}
+.ln{grid-column:1;margin-top:8px;font-size:13.5px}
+.ln a{color:var(--t25);text-decoration:none;border-bottom:1px solid rgba(61,127,140,.35)}
+.ln a:hover{border-bottom-color:var(--t25)}
+.ln .dom{color:var(--sourd);font:500 11.5px var(--m);margin-left:8px}
+.ln.mort a{color:var(--sourd);border-bottom-style:dotted;pointer-events:none}
+.meta{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+  font:500 11px/1 var(--m);color:var(--sourd);white-space:nowrap}
+.an{padding:3px 6px;border-radius:2px;color:#fff}
+.rep{border:1px solid var(--trait);padding:3px 6px;border-radius:2px}
+.dt{color:var(--ocre);border-bottom:1px dashed var(--ocre);padding-bottom:1px}
+mark{background:#fdf0c4;color:inherit;padding:0 1px;border-radius:2px}
+.vide{padding:56px 0;text-align:center;color:var(--sourd)}
+.vide b{display:block;font:600 19px/1.3 var(--d);color:var(--encre);margin-bottom:6px}
+#plus{width:100%;padding:14px;margin:22px 0 40px;font:500 14px var(--b);background:var(--surf);
+  border:1px solid var(--trait);border-radius:3px;cursor:pointer;color:var(--encre)}
+#plus:hover{border-color:var(--sourd)}
+footer{border-top:1px solid var(--trait);padding:22px 0 50px;font-size:12.5px;color:var(--sourd)}
+.etat{font:500 11px var(--m);color:var(--sourd)}
+
+@media(max-width:620px){
+  li{grid-template-columns:1fr}
+  .meta{grid-row:auto;grid-column:1;flex-direction:row;align-items:center;margin-top:9px}
+  .rs{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Ai-Dialogue &middot; archive de la communauté</div>
+  <h1>Ce que le groupe a déjà dit</h1>
+  <p class="sub">Fiches tirées de 34 mois d'échanges sur l'IA en éducation et en formation.
+     Les messages ne sont pas reproduits, les contributions sont anonymisées.</p>
+
+  <div class="champ">
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Chercher un outil, une question, un cadre légal…" aria-label="Rechercher">
+    <kbd class="raccourci">/</kbd>
+  </div>
+
+  <div class="sediment" id="sed" aria-hidden="true"></div>
+  <div class="sedleg"><span id="sedA"></span><span id="sedZ"></span></div>
+
+  <div class="facettes" id="fTheme"></div>
+  <div class="facettes" id="fType"></div>
+
+  <div class="barre">
+    <div class="compte" id="compte">Chargement…</div>
+    <div class="opts">
+      <label><input type="checkbox" id="tout"> Tout afficher</label>
+      <select id="tri">
+        <option value="p">Pertinence</option>
+        <option value="r">Plus récent</option>
+        <option value="n">Plus repris</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main><ol id="res"></ol>
+<button id="plus" hidden>Afficher 50 fiches de plus</button></main>
+
+<footer>
+  <span id="etat" class="etat"></span>
+</footer>
+</div>
+
+<script>
+const LIB={outils_ia_generative:"Outils",pratiques_pedagogiques:"Pédagogie",
+cadre_legal_et_donnees:"Cadre légal",esprit_critique_et_fiabilite:"Esprit critique",
+image_son_video:"Image & son",recherche_et_publications:"Recherche",
+ia_locale_et_souverainete:"IA locale",prompt_et_methodes:"Prompt",
+technique_et_infrastructure:"Technique",evaluation_et_integrite:"Évaluation",
+formation_professionnelle:"Formation",emploi_et_societe:"Société",
+ecologie_et_impact:"Écologie",vie_de_la_communaute:"Communauté"};
+const TYP={outil:"Outil",article:"Article",etude:"Étude",retour_experience:"Retour d'expérience",
+question_reglementaire:"Question réglementaire",annonce:"Annonce",debat:"Débat",
+methode:"Méthode",ressource_pedagogique:"Ressource pédagogique"};
+const COUL={"2023":"var(--t23)","2024":"var(--t24)","2025":"var(--t25)","2026":"var(--t26)"};
+
+let IDX=[],RES=null,MOIS=[],vue=[],n=50;
+const $=s=>document.querySelector(s);
+const na=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const etat={q:"",th:new Set(),ty:new Set(),tout:false,tri:"p"};
+
+async function init(){
+  IDX=await (await fetch("index.json")).json();
+  IDX.forEach(e=>e._q=na(e.t+" "+(e.o||[]).join(" ")+" "+(e.k?e.k.l:"")));
+  MOIS=[...new Set(IDX.map(e=>e.a).filter(Boolean))].sort();
+  facettes(); rendre();
+  $("#etat").textContent="Recherche sur les titres. Chargement des résumés…";
+  try{
+    const r=await (await fetch("resumes.json")).json();
+    if(r.length!==IDX.length){$("#etat").textContent="Résumés désynchronisés, non chargés.";return}
+    RES=r; IDX.forEach((e,i)=>e._q+=" "+na(r[i]));
+    $("#etat").textContent="Recherche plein texte active sur "+IDX.length+" fiches.";
+    rendre();
+  }catch(e){$("#etat").textContent="Résumés indisponibles. Recherche limitée aux titres."}
+}
+
+function facettes(){
+  const c=(o,k)=>{const m={};o.forEach(e=>m[e[k]]=(m[e[k]]||0)+1);return m};
+  const th=c(IDX,"h"),ty=c(IDX,"y");
+  const bloc=(cible,map,lib,set)=>{
+    $(cible).innerHTML=Object.entries(map).sort((a,b)=>b[1]-a[1])
+      .map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="false">${lib[k]||k}<span>${v}</span></button>`).join("");
+    $(cible).onclick=ev=>{const b=ev.target.closest(".chip");if(!b)return;
+      const k=b.dataset.k;set.has(k)?set.delete(k):set.add(k);
+      b.setAttribute("aria-pressed",set.has(k));n=50;rendre()};
+  };
+  bloc("#fTheme",th,LIB,etat.th); bloc("#fType",ty,TYP,etat.ty);
+}
+
+function filtrer(){
+  const mots=na(etat.q).split(/\s+/).filter(w=>w.length>1);
+  return IDX.filter(e=>{
+    if(!etat.tout && (e.c<1 || (e.k&&e.k.s<0))) return false;
+    if(etat.th.size && !etat.th.has(e.h)) return false;
+    if(etat.ty.size && !etat.ty.has(e.y)) return false;
+    return mots.every(w=>e._q.includes(w));
+  });
+}
+
+function trier(l){
+  const mots=na(etat.q).split(/\s+/).filter(w=>w.length>1);
+  if(etat.tri==="r") return l.sort((a,b)=>(b.z||"").localeCompare(a.z||""));
+  if(etat.tri==="n") return l.sort((a,b)=>b.n-a.n);
+  return l.sort((a,b)=>score(b,mots)-score(a,mots));
+}
+function score(e,mots){
+  let s=e.n*2+(e.c||0);
+  const t=na(e.t);
+  mots.forEach(w=>{if(t.includes(w))s+=6});
+  s+={"2026":3,"2025":2,"2024":1}[(e.z||"").slice(0,4)]||0;
+  if(e.k&&e.k.s>0)s+=1;
+  if(!e.p)s+=1;
+  return s;
+}
+
+function sediment(l){
+  const m={}; l.forEach(e=>{if(e.a)m[e.a]=(m[e.a]||0)+1});
+  const max=Math.max(1,...Object.values(m));
+  $("#sed").innerHTML=MOIS.map(k=>{
+    const v=m[k]||0,h=v?Math.max(3,Math.round(v/max*40)):1;
+    return `<i style="height:${h}px;background:${COUL[k.slice(0,4)]||"var(--t25)"}" title="${k} : ${v}"></i>`;
+  }).join("");
+  $("#sedA").textContent=MOIS[0]||""; $("#sedZ").textContent=MOIS[MOIS.length-1]||"";
+}
+
+function surligne(txt,mots){
+  let h=esc(txt);
+  if(!mots.length)return h;
+  const nh=na(h); let out="",pos=0;
+  const zones=[];
+  mots.forEach(w=>{let i=0;while((i=nh.indexOf(w,i))!==-1){zones.push([i,i+w.length]);i+=w.length}});
+  zones.sort((a,b)=>a[0]-b[0]);
+  let last=-1;
+  zones.forEach(([a,b])=>{if(a<last)return;out+=h.slice(pos,a)+"<mark>"+h.slice(a,b)+"</mark>";pos=b;last=b});
+  return out+h.slice(pos);
+}
+
+function rendre(){
+  vue=trier(filtrer());
+  const mots=na(etat.q).split(/\s+/).filter(w=>w.length>1);
+  sediment(vue);
+  $("#compte").innerHTML=`<b>${vue.length.toLocaleString("fr")}</b> fiche${vue.length>1?"s":""}`
+    +(etat.q?` pour « ${esc(etat.q)} »`:"")+` sur ${IDX.length.toLocaleString("fr")}`;
+  if(!vue.length){
+    $("#res").innerHTML=`<li class="vide"><b>Rien trouvé</b>Essaie un terme plus large, ou retire un filtre.</li>`;
+    $("#plus").hidden=true; return;
+  }
+  $("#res").innerHTML=vue.slice(0,n).map((e,i)=>{
+    const idx=IDX.indexOf(e);
+    const r=RES?RES[idx]:"";
+    const an=(e.a||"").slice(0,4);
+    return `<li>
+      <p class="tt">${surligne(e.t,mots)}</p>
+      ${r?`<p class="rs">${surligne(r,mots)}</p>`:""}
+      ${e.k?`<p class="ln${e.k.s<0?" mort":""}"><a href="${esc(e.k.u)}" target="_blank" rel="noopener">${esc(e.k.l||e.k.d)}</a><span class="dom">${esc(e.k.d)}${e.k.s<0?" · lien mort":""}</span></p>`:""}
+      <div class="meta">
+        <span class="an" style="background:${COUL[an]||"var(--sourd)"}">${e.a||""}</span>
+        ${e.n>1?`<span class="rep">${e.n}&times; repris</span>`:""}
+        ${e.p?`<span class="dt">daté</span>`:""}
+      </div></li>`;
+  }).join("");
+  $("#plus").hidden=vue.length<=n;
+}
+
+let t;
+$("#q").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{etat.q=e.target.value;n=50;rendre()},110)});
+$("#tout").addEventListener("change",e=>{etat.tout=e.target.checked;n=50;rendre()});
+$("#tri").addEventListener("change",e=>{etat.tri=e.target.value;rendre()});
+$("#plus").addEventListener("click",()=>{n+=50;rendre()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}
+  if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";etat.q="";rendre()}
+});
+init();
+</script>
+</body>
+</html>
