@@ -1,39 +1,39 @@
 {
- "total": 4672,
+ "total": 5523,
  "themes": {
-  "outils_ia_generative": 1592,
-  "cadre_legal_et_donnees": 462,
-  "esprit_critique_et_fiabilite": 440,
-  "pratiques_pedagogiques": 386,
-  "image_son_video": 356,
-  "recherche_et_publications": 286,
-  "ia_locale_et_souverainete": 230,
-  "prompt_et_methodes": 213,
-  "technique_et_infrastructure": 149,
-  "evaluation_et_integrite": 143,
-  "formation_professionnelle": 138,
-  "emploi_et_societe": 131,
-  "ecologie_et_impact": 95,
-  "vie_de_la_communaute": 51
+  "outils_ia_generative": 1729,
+  "cadre_legal_et_donnees": 572,
+  "esprit_critique_et_fiabilite": 517,
+  "pratiques_pedagogiques": 511,
+  "image_son_video": 378,
+  "recherche_et_publications": 340,
+  "ia_locale_et_souverainete": 250,
+  "prompt_et_methodes": 237,
+  "evaluation_et_integrite": 230,
+  "emploi_et_societe": 230,
+  "formation_professionnelle": 191,
+  "technique_et_infrastructure": 170,
+  "ecologie_et_impact": 102,
+  "vie_de_la_communaute": 66
  },
  "types": {
-  "outil": 835,
-  "methode": 722,
-  "retour_experience": 611,
-  "annonce": 539,
-  "ressource_pedagogique": 503,
-  "question_reglementaire": 496,
-  "debat": 486,
-  "article": 378,
-  "etude": 95,
+  "outil": 882,
+  "methode": 805,
+  "retour_experience": 743,
+  "annonce": 641,
+  "debat": 591,
+  "ressource_pedagogique": 571,
+  "question_reglementaire": 567,
+  "article": 513,
+  "etude": 203,
   "null": 7
  },
  "annees": {
   "2023": 172,
   "2024": 1541,
   "2025": 1921,
-  "2026": 1038
+  "2026": 1889
  },
- "avec_lien": 2193,
- "liens_morts": 71
+ "avec_lien": 2755,
+ "liens_morts": 75
 }
